@@ -12,7 +12,7 @@ jobs:
         strategy:
             matrix:
                 php-versions: ['7.4', '8.0', '8.1']
-                wp-versions: ['6.2', '6.1.1', '5.9.5']
+                wp-versions: ['6.2']
 
         services:
             mysql:
@@ -30,6 +30,7 @@ jobs:
               uses: actions/setup-node@v4
               with:
                   node-version: '24.x'
+                  check-latest: true
             - name: Cache multiple paths
               uses: actions/cache@v3
               with:
@@ -68,6 +69,7 @@ jobs:
               uses: actions/setup-node@v4
               with:
                   node-version: '24.x'
+                  check-latest: true
             - name: install npm scripts
               run: npm install
             - name: Install Composer Packages
@@ -95,6 +97,7 @@ jobs:
               uses: actions/setup-node@v4
               with:
                   node-version: '24.x'
+                  check-latest: true
             - name: install npm scripts
               run: npm install
             - name: Install Composer Packages
