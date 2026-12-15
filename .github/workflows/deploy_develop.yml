@@ -6,6 +6,8 @@ on:
     pull_request:
         branches:
             - develop
+permissions:
+    contents: read
 env:
     plugin_name: vk-pattern-directory-creator
 jobs:
@@ -70,6 +72,8 @@ jobs:
         needs: [php_unit]
         steps:
             - uses: actions/checkout@v2
+              with:
+                  persist-credentials: false
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
